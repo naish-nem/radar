@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar — Editorial Product Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7CF7D4;
+      --primary-2: #77B4FF;
+      --ink: #121212;
+      --paper: #F4EFE6;
+      --sand: #E9D8C5;
+      --blush: #E8D7E7;
+      --sage: #D9E4DA;
+      --ice: #DDEAF7;
+      --citron: #E7F29B;
+      --navy: #0E1421;
+      --plum: #1B1025;
+      --charcoal: #11161F;
+      --charcoal-2: #0D1118;
+      --font-heading: 'Space Grotesk', Inter, system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      font-family: var(--font-body);
+    }
+    body { color: var(--ink); }
+
+    .deck {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .deck::-webkit-scrollbar { display: none; }
+
+    .page {
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      scroll-snap-align: start;
+    }
+
+    .page-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: .82;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      margin: 0;
+      line-height: .94;
+      letter-spacing: -.04em;
+    }
+
+    p, li {
+      margin: 0;
+      line-height: 1.24;
+      font-size: clamp(14px, 1.14vw, 19px);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 1.2em;
+      display: grid;
+      gap: 8px;
+    }
+
+    .mega { font-size: clamp(84px, 15vw, 220px); font-weight: 700; line-height: .9; }
+    .hero { font-size: clamp(46px, 5.2vw, 92px); font-weight: 700; line-height: .94; }
+    .stat { font-size: clamp(88px, 11vw, 160px); font-family: var(--font-heading); font-weight: 700; letter-spacing: -.06em; line-height: .85; }
+    .big-copy { font-size: clamp(26px, 2.4vw, 42px); font-weight: 600; line-height: 1.03; letter-spacing: -.04em; }
+    .body-lg { font-size: clamp(18px, 1.48vw, 24px); line-height: 1.18; }
+    .small { font-size: clamp(13px, .92vw, 16px); line-height: 1.35; }
+    .micro { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; }
+    .muted { opacity: .72; }
+    .white { color: #fff; }
+    .accent { color: var(--primary); }
+    .accent-2 { color: var(--primary-2); }
+
+    .brand-chip {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 5;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(10px);
+      color: rgba(255,255,255,.92);
+    }
+    .brand-chip.dark {
+      border-color: rgba(0,0,0,.12);
+      background: rgba(255,255,255,.45);
+      color: rgba(0,0,0,.74);
+    }
+
+    .counter {
+      position: absolute;
+      right: 24px;
+      top: 24px;
+      z-index: 5;
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: rgba(255,255,255,.78);
+    }
+    .counter.dark { color: rgba(0,0,0,.55); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border: 1px solid rgba(255,255,255,.15);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+    }
+    .pill.dark {
+      border-color: rgba(0,0,0,.1);
+      background: rgba(255,255,255,.4);
+      color: rgba(0,0,0,.74);
+    }
+    .label-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+    .icon {
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: inherit;
+      flex: 0 0 auto;
+    }
+    .icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .cover {
+      background:
+        radial-gradient(circle at 76% 46%, rgba(124,247,212,.22), transparent 18%),
+        linear-gradient(115deg, #08111B 0%, #121B2E 46%, #09111B 100%);
+      color: #fff;
+    }
+    .cover .page-inner { grid-template-columns: 1.08fr .92fr; }
+    .cover-left { padding: 10vh 5vw 8vh 4vw; display: grid; grid-template-rows: auto 1fr auto; gap: 28px; }
+    .cover-right { position: relative; overflow: hidden; border-left: 1px solid rgba(255,255,255,.08); }
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 18px;
+      align-items: end;
+    }
+    .cover-meta .meta-block {
+      border-top: 1px solid rgba(255,255,255,.15);
+      padding-top: 10px;
+      min-width: 130px;
+    }
+    .cover-meta .meta-value {
+      font-size: clamp(26px, 4vw, 60px);
+      font-family: var(--font-heading);
+      letter-spacing: -.05em;
+      line-height: .9;
+      font-weight: 700;
+    }
+    .signal-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 80px 80px;
+      opacity: .28;
+    }
+    .radar-ring {
+      position: absolute;
+      right: 6vw;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(40vw, 620px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid rgba(124,247,212,.16);
+      box-shadow:
+        inset 0 0 0 1px rgba(124,247,212,.08),
+        inset 0 0 0 7vw rgba(124,247,212,.03),
+        inset 0 0 0 14vw rgba(124,247,212,.025);
+    }
+    .radar-ring::before,
+    .radar-ring::after {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      border: 1px solid rgba(124,247,212,.15);
+    }
+    .radar-ring::after {
+      inset: 24%;
+      border-color: rgba(124,247,212,.18);
+    }
+    .radar-sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 310deg, rgba(124,247,212,.45), rgba(124,247,212,0) 28%, rgba(124,247,212,0) 100%);
+      filter: blur(6px);
+      animation: spin 10s linear infinite;
+      mix-blend-mode: screen;
+      opacity: .9;
+    }
+    .cover-aside-note {
+      position: absolute;
+      left: 4vw;
+      bottom: 6vh;
+      font-size: clamp(17px, 1.7vw, 26px);
+      max-width: 28vw;
+      color: rgba(255,255,255,.86);
+    }
+
+    .problem { background: linear-gradient(90deg, var(--paper) 0 43%, var(--sand) 43% 100%); }
+    .problem .page-inner { grid-template-columns: 43% 57%; }
+    .problem-left {
+      padding: 9vh 3vw 7vh 4vw;
+      display: grid;
+      align-content: space-between;
+      border-right: 1px solid rgba(0,0,0,.08);
+    }
+    .problem-right {
+      padding: 9vh 4vw 6vh 3vw;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 24px;
+    }
+    .contrast-panels { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(0,0,0,.08); border-bottom: 1px solid rgba(0,0,0,.08); }
+    .contrast-panel { padding: 22px 20px 24px; min-height: 23vh; }
+    .contrast-panel:first-child { border-right: 1px solid rgba(0,0,0,.08); background: rgba(255,255,255,.26); }
+    .contrast-panel:last-child { background: rgba(0,0,0,.05); }
+    .contrast-panel h3 { font-size: clamp(24px, 1.8vw, 32px); margin-bottom: 8px; }
+    .problem-list { display: grid; gap: 14px; }
+    .problem-list .item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      font-size: clamp(16px, 1.24vw, 21px);
+    }
+
+    .userpage { background: linear-gradient(90deg, var(--sage) 0 52%, #F5F7F4 52% 100%); }
+    .userpage .page-inner { grid-template-columns: 52% 48%; }
+    .user-left {
+      padding: 9vh 4vw 6vh;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 20px;
+      border-right: 1px solid rgba(0,0,0,.08);
+    }
+    .user-right { display: grid; grid-template-rows: 1fr 1fr; }
+    .user-block {
+      padding: 4vh 3vw;
+      border-bottom: 1px solid rgba(0,0,0,.08);
+      display: grid;
+      align-content: center;
+      gap: 12px;
+    }
+    .user-list { display: grid; gap: 10px; }
+    .user-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: start;
+      font-size: clamp(16px, 1.28vw, 22px);
+    }
+
+    .shift { background: linear-gradient(90deg, var(--ice) 0%, #F2F6FB 100%); }
+    .shift .page-inner { grid-template-rows: auto 1fr; padding-top: 8vh; }
+    .shift-head {
+      padding: 0 4vw 2.4vh;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+    }
+    .loop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      height: calc(100vh - 20vh);
+      border-top: 1px solid rgba(0,0,0,.08);
+      border-bottom: 1px solid rgba(0,0,0,.08);
+    }
+    .loop-card {
+      padding: 3.4vh 2.5vw;
+      border-right: 1px solid rgba(0,0,0,.08);
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 14px;
+      background: rgba(255,255,255,.25);
+    }
+    .loop-card:last-child { border-right: 0; }
+    .loop-card h3 { font-size: clamp(28px, 2.2vw, 42px); }
+    .loop-card ul { padding-left: 1em; }
+
+    .solution {
+      background: linear-gradient(135deg, #08111C 0%, #16192A 44%, #0D1220 100%);
+      color: #fff;
+    }
+    .solution .page-inner { grid-template-rows: auto 1fr auto; padding: 8vh 3vw 6vh; gap: 24px; }
+    .solution-header {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 28px;
+      align-items: end;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      padding-bottom: 20px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid rgba(255,255,255,.1);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .step {
+      padding: 22px 18px 24px;
+      display: grid;
+      grid-template-rows: auto auto auto 1fr;
+      gap: 12px;
+      border-right: 1px solid rgba(255,255,255,.1);
+      min-height: 47vh;
+      position: relative;
+    }
+    .step:last-child { border-right: 0; }
+    .step-num { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+    .step h3 { font-size: clamp(26px, 2vw, 42px); }
+    .step p { color: rgba(255,255,255,.82); max-width: 16ch; }
+    .step::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      width: calc(100% - 36px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), rgba(124,247,212,0));
+      opacity: .8;
+    }
+
+    .io { background: linear-gradient(90deg, #EEE8F8 0 35%, #F7F5FC 35% 100%); }
+    .io .page-inner { grid-template-columns: 35% 65%; }
+    .io-left {
+      padding: 9vh 3vw 7vh 4vw;
+      border-right: 1px solid rgba(0,0,0,.08);
+      display: grid;
+      align-content: space-between;
+    }
+    .io-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 9vh 3vw 7vh;
+    }
+    .io-panel {
+      padding: 0 2vw;
+      display: grid;
+      align-content: start;
+      gap: 16px;
+    }
+    .io-panel:first-child { border-right: 1px solid rgba(0,0,0,.08); }
+    .io-panel h3 { font-size: clamp(26px, 2vw, 36px); }
+    .io-box {
+      background: rgba(255,255,255,.45);
+      border-top: 1px solid rgba(0,0,0,.08);
+      border-bottom: 1px solid rgba(0,0,0,.08);
+      padding: 14px 0;
+    }
+
+    .architecture {
+      background: linear-gradient(120deg, var(--charcoal) 0%, var(--charcoal-2) 100%);
+      color: #fff;
+    }
+    .architecture .page-inner { grid-template-rows: auto 1fr; padding: 8vh 3vw 6vh; gap: 18px; }
+    .arch-head {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      align-items: end;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      padding-bottom: 18px;
+    }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.1fr .95fr;
+      border-top: 1px solid rgba(255,255,255,.1);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      min-height: 64vh;
+    }
+    .arch-col {
+      padding: 24px 18px;
+      border-right: 1px solid rgba(255,255,255,.1);
+      display: grid;
+      align-content: start;
+      gap: 12px;
+    }
+    .arch-col:last-child { border-right: 0; }
+    .arch-col h3 { font-size: clamp(22px, 1.8vw, 34px); }
+    .arch-stack { display: grid; gap: 10px; margin-top: 8px; }
+    .stack-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px 0;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .stack-row:last-child { border-bottom: 1px solid rgba(255,255,255,.08); }
+    .brain-slab {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 8px;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .brain-cell {
+      padding: 16px 14px 20px;
+      border-right: 1px solid rgba(255,255,255,.1);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      min-height: 18vh;
+    }
+    .brain-cell:nth-child(2n) { border-right: 0; }
+    .brain-cell:nth-last-child(-n+2) { border-bottom: 0; }
+    .brain-cell h4 { font-size: clamp(21px, 1.65vw, 30px); }
+
+    .hil { background: linear-gradient(125deg, #120C1D 0%, #1E1230 54%, #0E1016 100%); color: #fff; }
+    .hil .page-inner { grid-template-columns: 1.02fr .98fr; }
+    .hil-left {
+      padding: 9vh 4vw 7vh;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 20px;
+    }
+    .hil-right {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      border-left: 1px solid rgba(255,255,255,.1);
+    }
+    .hil-band {
+      padding: 3.6vh 2.8vw;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      display: grid;
+      align-content: center;
+      gap: 12px;
+    }
+    .hil-band:last-child { border-bottom: 0; }
+
+    .v1 { background: linear-gradient(90deg, var(--citron) 0 36%, #FBFDE9 36% 100%); }
+    .v1 .page-inner { grid-template-columns: 36% 64%; }
+    .v1-left {
+      padding: 9vh 3vw 7vh 4vw;
+      border-right: 1px solid rgba(0,0,0,.08);
+      display: grid;
+      align-content: space-between;
+    }
+    .v1-right {
+      padding: 9vh 4vw 6vh 3vw;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 20px;
+    }
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(0,0,0,.08);
+      border-bottom: 1px solid rgba(0,0,0,.08);
+    }
+    .metric-box {
+      padding: 18px 16px 20px;
+      border-right: 1px solid rgba(0,0,0,.08);
+      min-height: 21vh;
+      display: grid;
+      align-content: start;
+      gap: 10px;
+    }
+    .metric-box:last-child { border-right: 0; }
+    .metric-box .num {
+      font-size: clamp(34px, 4vw, 62px);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      line-height: .9;
+      letter-spacing: -.05em;
+    }
+    .week-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(0,0,0,.08);
+      border-bottom: 1px solid rgba(0,0,0,.08);
+    }
+    .week {
+      padding: 16px 16px 20px;
+      border-right: 1px solid rgba(0,0,0,.08);
+      border-bottom: 1px solid rgba(0,0,0,.08);
+      min-height: 19vh;
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      background: rgba(255,255,255,.28);
+    }
+    .week:nth-child(2n) { border-right: 0; }
+    .week:nth-last-child(-n+2) { border-bottom: 0; }
+    .week .wk { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; opacity: .55; }
+    .week h4 { font-size: clamp(18px, 1.42vw, 24px); }
+
+    .build { background: linear-gradient(90deg, #F4EFE6 0 40%, #ECE7FF 40% 100%); }
+    .build .page-inner { grid-template-columns: 40% 60%; }
+    .build-left {
+      padding: 9vh 3vw 7vh 4vw;
+      border-right: 1px solid rgba(0,0,0,.08);
+      display: grid;
+      align-content: space-between;
+    }
+    .build-right {
+      padding: 9vh 4vw 7vh 3vw;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 0;
+    }
+    .build-panel {
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      padding: 1vh 0 2vh;
+      border-bottom: 1px solid rgba(0,0,0,.08);
+    }
+    .build-panel:last-child { border-bottom: 0; }
+
+    .closing {
+      background:
+        radial-gradient(circle at 82% 26%, rgba(124,247,212,.17), transparent 18%),
+        linear-gradient(115deg, #071019 0%, #0B131D 45%, #04070C 100%);
+      color: #fff;
+    }
+    .closing .page-inner { padding: 10vh 4vw 7vh; grid-template-rows: auto 1fr auto; }
+    .closing-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 30px;
+      align-items: end;
+      height: 100%;
+    }
+    .closing-lines { display: grid; gap: 14px; align-content: end; }
+    .closing-line {
+      padding: 14px 0;
+      border-top: 1px solid rgba(255,255,255,.12);
+      font-size: clamp(16px, 1.3vw, 22px);
+      color: rgba(255,255,255,.84);
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .nav-dots {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(6, 10, 14, .28);
+      backdrop-filter: blur(10px);
+    }
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 0;
+      padding: 0;
+      background: rgba(255,255,255,.25);
+      cursor: pointer;
+    }
+    .nav-dot.active { background: #fff; transform: scale(1.2); }
+    .ui-note {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 19;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: rgba(255,255,255,.7);
+      mix-blend-mode: difference;
+    }
+
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    @media (max-width: 1200px) {
+      .cover .page-inner, .problem .page-inner, .userpage .page-inner, .io .page-inner,
+      .architecture .arch-head, .arch-grid, .v1 .page-inner, .build .page-inner,
+      .closing-grid, .solution-header, .shift .loop-grid, .hil .page-inner {
+        grid-template-columns: 1fr;
+      }
+      .steps, .metric-strip, .week-grid, .loop-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;left:-9999px;overflow:hidden;">
+    <symbol id="i-radar" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <circle cx="12" cy="12" r="5"></circle>
+      <path d="M12 3v9l6 3"></path>
+      <path d="M21 12h-9"></path>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+      <path d="M4 7l8 6 8-6"></path>
+    </symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24">
+      <path d="M9.5 5a3.5 3.5 0 0 0-5 3.2A3.8 3.8 0 0 0 5 16a3.5 3.5 0 0 0 5.5 3"></path>
+      <path d="M14.5 5a3.5 3.5 0 0 1 5 3.2A3.8 3.8 0 0 1 19 16a3.5 3.5 0 0 1-5.5 3"></path>
+      <path d="M9 8.5c0-1.7 1.3-3 3-3s3 1.3 3 3"></path>
+      <path d="M12 5.5V19"></path>
+      <path d="M8.5 12.5c.5 1 1.7 1.8 3.5 1.8s3-.8 3.5-1.8"></path>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6"></circle>
+      <path d="M20 20l-4.2-4.2"></path>
+    </symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24">
+      <path d="M3 21l3.5-.8L19 7.7 16.3 5 3.8 17.5 3 21z"></path>
+      <path d="M14.8 6.5l2.7 2.7"></path>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M6 16h12l-1.5-2.5V10a4.5 4.5 0 0 0-9 0v3.5L6 16z"></path>
+      <path d="M10 18a2 2 0 0 0 4 0"></path>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.5"></circle>
+      <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="6" height="6"></rect>
+      <rect x="14" y="4" width="6" height="6"></rect>
+      <rect x="4" y="14" width="6" height="6"></rect>
+      <rect x="14" y="14" width="6" height="6"></rect>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3l7 3v5c0 4.2-2.4 7.9-7 10-4.6-2.1-7-5.8-7-10V6l7-3z"></path>
+      <path d="M9.5 12.2l1.7 1.7 3.6-3.9"></path>
+    </symbol>
+    <symbol id="i-db" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="6" rx="7" ry="3"></ellipse>
+      <path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path>
+      <path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 7v5l3 2"></path>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <path d="M4 19h16"></path>
+      <path d="M7 15l3-3 3 2 4-5"></path>
+      <circle cx="7" cy="15" r="1"></circle>
+      <circle cx="10" cy="12" r="1"></circle>
+      <circle cx="13" cy="14" r="1"></circle>
+      <circle cx="17" cy="9" r="1"></circle>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5l4.2 4.2L19 7"></path>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14"></path>
+      <path d="M13 5l7 7-7 7"></path>
+    </symbol>
+  </svg>
+
+  <div class="deck" id="deck">
+
+    <section class="page cover">
+      <div class="brand-chip"><span class="icon"><svg><use href="#i-radar"></use></svg></span>Radar / product concept</div>
+      <div class="counter">01 / 11</div>
+      <div class="page-inner">
+        <div class="cover-left">
+          <div class="label-row">
+            <span class="pill"><span class="icon"><svg><use href="#i-mail"></use></svg></span>AI-native operating system</span>
+            <span class="pill"><span class="icon"><svg><use href="#i-shield"></use></svg></span>Relationship-driven work</span>
+          </div>
+          <div>
+            <div class="eyebrow white">Cover</div>
+            <h1 class="mega">RADAR</h1>
+            <p class="big-copy white" style="max-width: 13ch; margin-top: 18px;">An AI-native operating system for relationship-driven work.</p>
+            <p class="body-lg muted" style="max-width: 18ch; margin-top: 16px;">From fragmented context to clear next actions.</p>
+          </div>
+          <div class="cover-meta">
+            <div class="meta-block">
+              <div class="meta-value">30–80</div>
+              <div class="small muted">active conversations</div>
+            </div>
+            <div class="meta-block">
+              <div class="meta-value">1</div>
+              <div class="small muted">assistant orchestrating context</div>
+            </div>
+            <div class="meta-block">
+              <div class="meta-value">50%</div>
+              <div class="small muted">target stale-account improvement</div>
+            </div>
+          </div>
+        </div>
+        <div class="cover-right">
+          <div class="signal-grid"></div>
+          <div class="radar-ring"><div class="radar-sweep"></div></div>
+          <div class="cover-aside-note">Designed to turn scattered relationship context into usable judgment, reminders, drafts, and next steps.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page problem">
+      <div class="brand-chip dark">Radar / the problem</div>
+      <div class="counter dark">02 / 11</div>
+      <div class="page-inner">
+        <div class="problem-left">
+          <div>
+            <div class="eyebrow">This is not a CRM problem</div>
+            <div class="hero">The real issue is context fragmentation.</div>
+          </div>
+          <div class="problem-list">
+            <div class="item"><span class="icon"><svg><use href="#i-mail"></use></svg></span><span>Conversations live in email threads</span></div>
+            <div class="item"><span class="icon"><svg><use href="#i-grid"></use></svg></span><span>Notes live in documents or memory</span></div>
+            <div class="item"><span class="icon"><svg><use href="#i-brain"></use></svg></span><span>Calls and recordings are disconnected</span></div>
+            <div class="item"><span class="icon"><svg><use href="#i-clock"></use></svg></span><span>Follow-ups depend on remembering what happened</span></div>
+          </div>
+        </div>
+        <div class="problem-right">
+          <div class="eyebrow">Result</div>
+          <div class="contrast-panels">
+            <div class="contrast-panel">
+              <h3>Operational drag</h3>
+              <ul>
+                <li>Missed re-engagements</li>
+                <li>Stale understanding of accounts</li>
+                <li>Time lost reconstructing context</li>
+              </ul>
+            </div>
+            <div class="contrast-panel">
+              <h3>Core diagnosis</h3>
+              <p class="body-lg">The system breaks not because data is missing — but because it is scattered.</p>
+            </div>
+          </div>
+          <p class="big-copy" style="max-width: 16ch;">This needs a context system first, not just a place to log updates.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page userpage">
+      <div class="brand-chip dark">Radar / the user</div>
+      <div class="counter dark">03 / 11</div>
+      <div class="page-inner">
+        <div class="user-left">
+          <div class="label-row"><span class="pill dark"><span class="icon"><svg><use href="#i-user"></use></svg></span>Primary user</span></div>
+          <div>
+            <div class="eyebrow">BD / partnerships / relationship owner</div>
+            <h2 class="hero">They do not need more fields. They need better context and faster decisions.</h2>
+          </div>
+          <div class="label-row">
+            <span class="pill dark">Managing 30–80 active conversations</span>
+            <span class="pill dark">Living in Gmail</span>
+            <span class="pill dark">Patching in Notion</span>
+          </div>
+          <p class="body-lg" style="max-width: 16ch;">A lot of time goes into a simple question: what happened here?</p>
+        </div>
+        <div class="user-right">
+          <div class="user-block" style="background:rgba(255,255,255,.36);">
+            <div class="stat" style="font-size:clamp(92px,11vw,160px);">30–80</div>
+            <p class="body-lg">conversations is enough to break memory-driven relationship management.</p>
+          </div>
+          <div class="user-block" style="background:rgba(0,0,0,.03);">
+            <div class="eyebrow">Their day today</div>
+            <div class="user-list">
+              <div class="user-item"><span class="icon"><svg><use href="#i-check"></use></svg></span><span>Too much manual tracking</span></div>
+              <div class="user-item"><span class="icon"><svg><use href="#i-arrow"></use></svg></span><span>Too much context switching</span></div>
+              <div class="user-item"><span class="icon"><svg><use href="#i-search"></use></svg></span><span>Too little clarity on what to do next</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page shift">
+      <div class="brand-chip dark">Radar / the shift</div>
+      <div class="counter dark">04 / 11</div>
+      <div class="page-inner">
+        <div class="shift-head">
+          <div>
+            <div class="eyebrow">If designed AI-first, the product changes</div>
+            <h2 class="hero">Think in terms of inputs → system → outputs.</h2>
+          </div>
+          <div class="pill dark"><span class="icon"><svg><use href="#i-radar"></use></svg></span>Radar is not a database</div>
+        </div>
+        <div class="loop-grid">
+          <div class="loop-card">
+            <div class="micro">Instead of</div>
+            <h3>Dashboards, pipelines, manual updates</h3>
+            <p class="body-lg">The old model asks the human to keep the machine current.</p>
+          </div>
+          <div class="loop-card">
+            <div class="micro">Inputs</div>
+            <h3>Emails, notes, recordings, corrections</h3>
+            <ul>
+              <li>raw context</li>
+              <li>signals and history</li>
+              <li>human feedback loops</li>
+            </ul>
+          </div>
+          <div class="loop-card">
+            <div class="micro">Outputs</div>
+            <h3>What changed, what matters, what to do next</h3>
+            <p class="body-lg">Radar turns context into action.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page solution">
+      <div class="brand-chip">Radar / the solution</div>
+      <div class="counter">05 / 11</div>
+      <div class="page-inner">
+        <div class="solution-header">
+          <div>
+            <div class="eyebrow white">Assistant-first system</div>
+            <h2 class="hero">The user does not update the system. The system updates itself and asks for confirmation when it matters.</h2>
+          </div>
+          <p class="body-lg muted">Radar continuously ingests context, structures it into account understanding, detects changes, suggests next steps, and helps the user act.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <div class="icon" style="width:40px;height:40px;color:var(--primary);"><svg><use href="#i-mail"></use></svg></div>
+            <h3>Ingest</h3>
+            <p>Read new context from emails, notes, calls, and user input.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div class="icon" style="width:40px;height:40px;color:var(--primary-2);"><svg><use href="#i-db"></use></svg></div>
+            <h3>Structure</h3>
+            <p>Turn raw signals into account understanding and usable memory.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div class="icon" style="width:40px;height:40px;color:var(--primary);"><svg><use href="#i-search"></use></svg></div>
+            <h3>Detect</h3>
+            <p>Figure out what changed, what matters, and what now looks stale.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div class="icon" style="width:40px;height:40px;color:var(--primary-2);"><svg><use href="#i-pen"></use></svg></div>
+            <h3>Suggest</h3>
+            <p>Recommend updates, next steps, reminders, and draft responses.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">05</div>
+            <div class="icon" style="width:40px;height:40px;color:var(--primary);"><svg><use href="#i-check"></use></svg></div>
+            <h3>Act</h3>
+            <p>Help the user move with confidence through approval-based actions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page io">
+      <div class="brand-chip dark">Radar / inputs & outputs</div>
+      <div class="counter dark">06 / 11</div>
+      <div class="page-inner">
+        <div class="io-left">
+          <div>
+            <div class="eyebrow">Key idea</div>
+            <h2 class="hero">Inputs are context. Outputs are decisions.</h2>
+          </div>
+          <p class="body-lg" style="max-width: 15ch;">The model is simple if the system boundary is right.</p>
+        </div>
+        <div class="io-right">
+          <div class="io-panel">
+            <h3>Inputs (context)</h3>
+            <div class="io-box">
+              <ul>
+                <li>Gmail threads</li>
+                <li>Meeting notes / transcripts</li>
+                <li>Manual updates</li>
+                <li>Past corrections</li>
+              </ul>
+            </div>
+          </div>
+          <div class="io-panel">
+            <h3>Outputs (actions)</h3>
+            <div class="io-box">
+              <ul>
+                <li>Updated account understanding</li>
+                <li>Suggested stage / status changes</li>
+                <li>Extracted commitments</li>
+                <li>Follow-up reminders</li>
+                <li>Draft emails</li>
+                <li>Consultant handoff summaries</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page architecture">
+      <div class="brand-chip">Radar / how it works</div>
+      <div class="counter">07 / 11</div>
+      <div class="page-inner">
+        <div class="arch-head">
+          <div>
+            <div class="eyebrow white">Simple view</div>
+            <h2 class="hero">One assistant, a memory layer, and a set of capabilities.</h2>
+          </div>
+          <p class="body-lg muted">Radar understands the user request, pulls relevant context, routes to the right capability, and compounds understanding over time.</p>
+        </div>
+        <div class="arch-grid">
+          <div class="arch-col">
+            <h3>Radar</h3>
+            <div class="arch-stack">
+              <div class="stack-row"><span class="icon"><svg><use href="#i-radar"></use></svg></span><div><strong>Assistant interface</strong><br><span class="small muted">understands the request</span></div></div>
+              <div class="stack-row"><span class="icon"><svg><use href="#i-search"></use></svg></span><div><strong>Context retrieval</strong><br><span class="small muted">pulls relevant memory</span></div></div>
+              <div class="stack-row"><span class="icon"><svg><use href="#i-arrow"></use></svg></span><div><strong>Routing</strong><br><span class="small muted">sends the job to the right skill</span></div></div>
+            </div>
+          </div>
+          <div class="arch-col">
+            <h3>Brain</h3>
+            <div class="brain-slab">
+              <div class="brain-cell"><div class="micro">Memory</div><h4>Stores events</h4><p class="small muted">every signal and correction compounds over time.</p></div>
+              <div class="brain-cell"><div class="micro">Truth</div><h4>Current account view</h4><p class="small muted">the latest understanding of the relationship.</p></div>
+              <div class="brain-cell"><div class="micro">Timeline</div><h4>Evidence history</h4><p class="small muted">what happened and when.</p></div>
+              <div class="brain-cell"><div class="micro">Grounding</div><h4>Provenance</h4><p class="small muted">keeps the system anchored to evidence.</p></div>
+            </div>
+          </div>
+          <div class="arch-col">
+            <h3>Skills</h3>
+            <div class="arch-stack">
+              <div class="stack-row"><span class="icon"><svg><use href="#i-mail"></use></svg></span><div><strong>Ingest</strong><br><span class="small muted">pull in new context</span></div></div>
+              <div class="stack-row"><span class="icon"><svg><use href="#i-brain"></use></svg></span><div><strong>Classify</strong><br><span class="small muted">interpret and structure</span></div></div>
+              <div class="stack-row"><span class="icon"><svg><use href="#i-pen"></use></svg></span><div><strong>Draft</strong><br><span class="small muted">help the user act</span></div></div>
+              <div class="stack-row"><span class="icon"><svg><use href="#i-clock"></use></svg></span><div><strong>Search / schedule</strong><br><span class="small muted">surface urgency and next steps</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page hil">
+      <div class="brand-chip">Radar / human in the loop</div>
+      <div class="counter">08 / 11</div>
+      <div class="page-inner">
+        <div class="hil-left">
+          <div class="eyebrow white">Not everything should be automated</div>
+          <h2 class="hero">Evidence can be automatic. Meaning can be suggested. Actions and truth require approval.</h2>
+          <p class="body-lg muted" style="max-width: 17ch;">This is the trust boundary of the product.</p>
+        </div>
+        <div class="hil-right">
+          <div class="hil-band">
+            <div class="eyebrow white">Auto</div>
+            <ul>
+              <li>ingest emails</li>
+              <li>extract commitments</li>
+              <li>update timelines</li>
+              <li>suggest changes</li>
+            </ul>
+          </div>
+          <div class="hil-band" style="background:rgba(255,255,255,.03);">
+            <div class="eyebrow white">Human review required</div>
+            <ul>
+              <li>stage changes</li>
+              <li>problem / constraint updates</li>
+              <li>commitments that matter</li>
+              <li>consultant handoff summaries</li>
+              <li>sending emails</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page v1">
+      <div class="brand-chip dark">Radar / version one</div>
+      <div class="counter dark">09 / 11</div>
+      <div class="page-inner">
+        <div class="v1-left">
+          <div>
+            <div class="eyebrow">Version one</div>
+            <h2 class="hero">Tight scope. Clear proof.</h2>
+          </div>
+          <div>
+            <div class="stat">50%</div>
+            <p class="body-lg" style="max-width: 14ch;">Reduce time to re-engage a stale account by 50%.</p>
+          </div>
+        </div>
+        <div class="v1-right">
+          <div class="metric-strip">
+            <div class="metric-box">
+              <div class="num">Included</div>
+              <ul>
+                <li>Gmail ingestion</li>
+                <li>Continuous context updating</li>
+                <li>Suggested changes</li>
+                <li>Draft generation</li>
+                <li>Morning brief</li>
+                <li>Review and approval flows</li>
+              </ul>
+            </div>
+            <div class="metric-box">
+              <div class="num">Left out</div>
+              <ul>
+                <li>dashboards and pipelines</li>
+                <li>multi-user complexity</li>
+                <li>auto-sending</li>
+                <li>external integrations</li>
+              </ul>
+            </div>
+            <div class="metric-box">
+              <div class="num">Reason</div>
+              <p>Validate usefulness and trust before adding surface area.</p>
+            </div>
+          </div>
+          <div class="week-grid">
+            <div class="week"><div class="wk">Validation logic</div><h4>One metric that matters</h4><p>If stale-account re-engagement does not improve, the product is not working.</p></div>
+            <div class="week"><div class="wk">V1 intent</div><h4>Operational usefulness first</h4><p>Prove it can compress context reconstruction and prompt action faster.</p></div>
+            <div class="week"><div class="wk">Trust</div><h4>Review gates stay intact</h4><p>Keep human approval on any important truth or outbound action.</p></div>
+            <div class="week"><div class="wk">Product judgment</div><h4>No extra complexity yet</h4><p>Leave out dashboards, multi-user, and external systems until the loop works.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page build">
+      <div class="brand-chip dark">Radar / how I built this</div>
+      <div class="counter dark">10 / 11</div>
+      <div class="page-inner">
+        <div class="build-left">
+          <div>
+            <div class="eyebrow">My approach</div>
+            <h2 class="hero">Workflow before features. Trust before automation theater.</h2>
+          </div>
+          <p class="body-lg" style="max-width: 14ch;">The walkthrough asks for problem, workflow, inputs and outputs, automation boundary, v1 scope, and AI usage. This slide makes all of that explicit.</p>
+        </div>
+        <div class="build-right">
+          <div class="build-panel">
+            <div class="micro">Approach</div>
+            <ol>
+              <li>Reframed the problem as context, not CRM</li>
+              <li>Defined inputs and outputs clearly</li>
+              <li>Designed workflows before features</li>
+              <li>Focused on trust through provenance and human review</li>
+            </ol>
+          </div>
+          <div class="build-panel">
+            <div class="micro">Product rationale</div>
+            <ul>
+              <li>Assistant-first surface instead of dashboard-first CRM</li>
+              <li>Memory architecture designed around evidence and correction</li>
+              <li>Automation boundary separates overhead from judgment</li>
+              <li>V1 scope tied to stale-account re-engagement</li>
+            </ul>
+            <p class="body-lg" style="margin-top: 8px;">The product should feel proactive without becoming unaccountable.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page closing">
+      <div class="brand-chip"><span class="icon"><svg><use href="#i-radar"></use></svg></span>Radar / closing</div>
+      <div class="counter">11 / 11</div>
+      <div class="page-inner">
+        <div>
+          <div class="eyebrow white">Closing</div>
+          <h2 class="hero">Radar is not a better CRM. It is a different way of working.</h2>
+        </div>
+        <div class="closing-grid">
+          <div class="closing-lines">
+            <div class="closing-line"><span class="icon"><svg><use href="#i-check"></use></svg></span><span>Move from tracking information to understanding context.</span></div>
+            <div class="closing-line"><span class="icon"><svg><use href="#i-check"></use></svg></span><span>Move from reconstructing history to making decisions.</span></div>
+            <div class="closing-line"><span class="icon"><svg><use href="#i-check"></use></svg></span><span>Move from memory-driven work to momentum-driven action.</span></div>
+          </div>
+          <div style="display:grid; align-content:end; gap:16px;">
+            <div class="label-row">
+              <span class="pill"><span class="icon"><svg><use href="#i-shield"></use></svg></span>Understanding context</span>
+              <span class="pill"><span class="icon"><svg><use href="#i-arrow"></use></svg></span>Taking action</span>
+            </div>
+            <p class="big-copy" style="max-width: 14ch;">From tracking information to understanding context, making decisions, and taking action.</p>
+            <p class="small muted">From memory to momentum.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="nav-dots" id="navDots"></div>
+  <div class="ui-note">← → arrow keys</div>
+
+  <script>
+    const deck = document.getElementById('deck');
+    const pages = Array.from(document.querySelectorAll('.page'));
+    const dots = document.getElementById('navDots');
+
+    pages.forEach((page, index) => {
+      const button = document.createElement('button');
+      button.className = 'nav-dot';
+      button.setAttribute('aria-label', `Go to slide ${index + 1}`);
+      button.addEventListener('click', () => {
+        deck.scrollTo({ left: index * window.innerWidth, behavior: 'smooth' });
+      });
+      dots.appendChild(button);
+    });
+
+    const navDots = Array.from(document.querySelectorAll('.nav-dot'));
+
+    function updateNav() {
+      const index = Math.round(deck.scrollLeft / window.innerWidth);
+      navDots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+    }
+
+    updateNav();
+    deck.addEventListener('scroll', updateNav, { passive: true });
+
+    window.addEventListener('keydown', (e) => {
+      const index = Math.round(deck.scrollLeft / window.innerWidth);
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        const next = Math.min(index + 1, pages.length - 1);
+        deck.scrollTo({ left: next * window.innerWidth, behavior: 'smooth' });
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        const prev = Math.max(index - 1, 0);
+        deck.scrollTo({ left: prev * window.innerWidth, behavior: 'smooth' });
+      }
+      if (e.key === 'Home') {
+        deck.scrollTo({ left: 0, behavior: 'smooth' });
+      }
+      if (e.key === 'End') {
+        deck.scrollTo({ left: (pages.length - 1) * window.innerWidth, behavior: 'smooth' });
+      }
+    });
+  </script>
+</body>
+</html>
